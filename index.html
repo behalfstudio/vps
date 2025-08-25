@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPS Graphic Device Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <img src="logovps.svg" alt="VPS Logo" class="logo">
+            </div>
+            <h1 class="title">Graphic Device Generator</h1>
+            <p class="subtitle">Create graphic elements for your brand with just one click.</p>
+        </header>
+        
+        <div class="main-content">
+            <!-- Left Sidebar - Controls -->
+            <div class="sidebar">
+                <!-- Common Controls -->
+                <div class="card">
+                    <h2 class="card-title">Common Settings</h2>
+                    
+                    <!-- Canvas Size -->
+                    <div class="control-group">
+                        <label class="label">Canvas Size</label>
+                        <select id="canvasSize" class="select">
+                            <option value="1000x1000">Square (1000x1000)</option>
+                            <option value="900x600">Landscape (900x600)</option>
+                            <option value="390x844">Mobile (390x844)</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="button-group">
+                        <button id="shuffleBtn" class="btn btn-primary">
+                            <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            Generate
+                        </button>
+                        <button id="downloadBtn" class="btn btn-secondary">
+                            <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Download
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Tab Container -->
+                <div class="card">
+                    <div class="tab-navigation">
+                        <button class="tab-btn active" data-tab="variation1">STYLE 1</button>
+                        <button class="tab-btn" data-tab="variation2">STYLE 2</button>
+                        <button class="tab-btn" data-tab="variation3">STYLE 3</button>
+                    </div>
+
+                    <!-- Variation 1 Tab -->
+                    <div id="variation1Tab" class="tab-content active">
+                        <h2 class="card-title">Settings</h2>
+                        
+                        <!-- Background -->
+                        <div class="control-group">
+                            <label class="label">Background</label>
+                            <div class="color-swatches">
+                                <button class="color-swatch" data-color="#000000"></button>
+                                <button class="color-swatch" data-color="#333333"></button>
+                                <button class="color-swatch active" data-color="#FFFFFF"></button>
+                                <button class="color-swatch" data-color="#7B2EFF"></button>
+                                <button id="uploadBtn1" class="upload-btn">Upload</button>
+                            </div>
+                            <input type="file" id="bgImageUpload1" accept="image/*" class="hidden">
+                        </div>
+                        
+                        <!-- Stroke Color -->
+                        <div class="control-group">
+                            <label class="label">Stroke Color</label>
+                            <div class="color-swatches">
+                                <button class="stroke-swatch active" data-color="#000000"></button>
+                                <button class="stroke-swatch" data-color="#333333"></button>
+                                <button class="stroke-swatch" data-color="#FFFFFF"></button>
+                                <button class="stroke-swatch" data-color="#7B2EFF"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Variation 2 Tab -->
+                    <div id="variation2Tab" class="tab-content">
+                        <h2 class="card-title">Settings</h2>
+                        
+                        <div class="control-group">
+                            <label class="label">Color 1</label>
+                            <div class="color-swatches">
+                                <button class="color1-swatch active" data-color="#000000"></button>
+                                <button class="color1-swatch" data-color="#333333"></button>
+                                <button class="color1-swatch" data-color="#FFFFFF"></button>
+                                <button class="color1-swatch" data-color="#7B2EFF"></button>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label class="label">Color 2</label>
+                            <div class="color-swatches">
+                                <button class="color2-swatch active" data-color="#000000"></button>
+                                <button class="color2-swatch" data-color="#333333"></button>
+                                <button class="color2-swatch" data-color="#FFFFFF"></button>
+                                <button class="color2-swatch" data-color="#7B2EFF"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Variation 3 Tab -->
+                    <div id="variation3Tab" class="tab-content">
+                        <h2 class="card-title">Settings</h2>
+                        
+                                                <!-- Background Image Upload -->
+                        <div class="control-group">
+                            <label class="label">Background Image</label>
+                            <button id="uploadBtn3" class="upload-btn">Upload Background Image</button>
+                            <input type="file" id="bgImageUpload3" accept="image/*" class="hidden">
+                        </div>
+                        
+                        <!-- Blur Density -->
+                        <div class="control-group">
+                            <label class="label">Background Blur</label>
+                            <div class="slider-container">
+                                <input type="range" id="blurSlider" class="slider" min="0" max="30" value="0" step="1">
+                                <span id="blurValue" class="slider-value">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Console Log -->
+                <div class="card console-card">
+                    <div class="console-header">
+                        <h2 class="console-title">Console Log</h2>
+                        <div class="console-controls">
+                            <button id="clearConsole" class="console-btn">
+                                <svg class="console-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                            <button id="hideConsole" class="console-btn">
+                                <svg class="console-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="consoleLog" class="console-log">
+                        <div class="console-entry">[10:42:15 PM] CANVAS: Canvas initialized and ready</div>
+                    </div>
+                </div>
+                
+                <!-- Theme Toggle Switch -->
+                <div class="theme-switch-container">
+                    <label class="theme-switch">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="switch-slider">
+                            <svg class="switch-icon sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                            <svg class="switch-icon moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                            </svg>
+                        </span>
+                    </label>
+                    <span class="theme-label">Dark Mode</span>
+                </div>
+
+                <!-- Credit -->
+                <div class="credit">
+                    <p class="credit-text">Designed and developed by <a href="https://www.onbehalfof.studio" target="_blank" class="credit-link">Behalf</a> as a pitch for <a href="https://vps.com.vn/" target="_blank" class="credit-link">VPS</a>. <br>This demo is not the final product.</p>
+                </div>
+            </div>
+            
+            <!-- Right Main Area - Canvas -->
+            <div id="canvas-area" class="canvas-area">
+                <!-- Canvas will be inserted here by P5.js -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
